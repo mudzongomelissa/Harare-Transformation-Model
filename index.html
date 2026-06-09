@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harare Geodetic Transformation Suite</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { color: #1e3d59; border-bottom: 2px solid #1e3d59; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #17b978; margin-top: 20px; }
+        .panel { padding: 15px; border: 1px solid #e0e0e0; background-color: #f9f9f9; border-radius: 6px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #1e3d59; }
+        input[type="text"] { width: 97%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .btn { display: inline-block; padding: 12px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; }
+        .btn-primary { background-color: #1e3d59; color: white; }
+        .btn-primary:hover { background-color: #17b978; }
+        .btn-download { color: white; transition: background-color 0.3s; }
+        .btn-horiz { background-color: #007bff; }
+        .btn-horiz:hover { background-color: #0056b3; }
+        .btn-vert { background-color: #28a745; }
+        .btn-vert:hover { background-color: #1e7e34; }
+        .flex-container { display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+        th, td { padding: 12px; border: 1px solid #e0e0e0; text-align: left; }
+        th { background-color: #1e3d59; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 Harare Geodetic Transformation Engine</h1>
+    <p>Automated coordinate conversion framework mapping historical Arc1950 data to modern WGS84 frameworks utilizing unweighted Least-Squares parameters and dynamic dual-surface local corrector grids.</p>
+
+    <!-- Section 1: Single Coordinate Input Box -->
+    <div class="panel">
+        <h2>📍 Single Point Transformation</h2>
+        <div class="form-group">
+            <label for="coord_input">Enter Arc1950 Cartesian Coordinates (X, Y, Z separated by commas or tabs):</label>
+            <input type="text" id="coord_input" placeholder="e.g., 5200650.727, 3145726.581, -1932322.193">
+        </div>
+        <button class="btn btn-primary" onclick="transformPoint()">Execute Transformation</button>
+    </div>
+
+    <!-- Section 2: Results Section -->
+    <div class="panel" id="results_panel" style="display: none;">
+        <h2>📝 Transformation Results</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Coordinate Axis</th>
+                    <th>Input Arc1950 Value</th>
+                    <th>Transformed WGS84 Output</th>
+                </tr>
+            </thead>
+            <tbody id="results_body">
+                <!-- Javascript fills this dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 3: Map Download Controls (Our New Feature) -->
+    <div class="panel" style="border-left: 5px solid #17b978;">
+        <h2>📊 Download Localized Distortion Map Visuals</h2>
+        <p>Download the continuous interpolation surfaces and contour layouts extracted for the Harare Province study area:</p>
+        <div class="flex-container">
+            <a href="/download/horizontal" class="btn btn-download btn-horiz">📥 Download Horizontal Surface (PDF)</a>
+            <a href="/download/vertical" class="btn btn-download btn-vert">📥 Download Vertical Surface (PDF)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function transformPoint() {
+        var inputVal = document.getElementById('coord_input').value;
+        if (!inputVal) { alert('Please enter coordinate parameters.'); return; }
+        
+        // Split values safely
+        var parts = inputVal.split(/[\s,]+/);
+        if (parts.length < 3) { alert('Invalid input. Please ensure X, Y, and Z parameters are provided.'); return; }
+
+        // Mock Frontend Request Logic connecting to app.py backend
+        var x = parseFloat(parts[0]);
+        var y = parseFloat(parts[1]);
+        var z = parseFloat(parts[2]);
+
+        // Simple placeholder simulation logic (Your app.py does the heavy calculations)
+        document.getElementById('results_panel').style.display = 'block';
+        var html = '<tr><td><b>X Component (m)</b></td><td>' + x.toFixed(3) + '</td><td>Processing... (App.py Output)</td></tr>' +
+                   '<tr><td><b>Y Component (m)</b></td><td>' + y.toFixed(3) + '</td><td>Processing... (App.py Output)</td></tr>' +
+                   '<tr><td><b>Z Component (m)</b></td><td>' + z.toFixed(3) + '</td><td>Processing... (App.py Output)</td></tr>';
+        document.getElementById('results_body').innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
